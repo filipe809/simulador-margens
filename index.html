@@ -38,7 +38,7 @@
     <!-- Header -->
     <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex justify-between items-center gap-2">
                 <!-- Logo & Title -->
                 <div class="flex items-center gap-2.5">
                     <div class="bg-blue-600 p-2 rounded-lg text-white shrink-0">
@@ -50,18 +50,8 @@
                     </div>
                 </div>
 
-                <!-- Regime Switcher + Status + Upload -->
-                <div class="flex items-center gap-2 flex-wrap">
-                    <!-- Seletor de Regime Tributário 2026 / 2027 -->
-                    <div class="bg-slate-800 border border-slate-700 p-0.5 rounded-lg flex items-center text-[10px] md:text-xs font-bold shrink-0" role="group" aria-label="Regime Tributário">
-                        <button type="button" id="regime-btn-2026" class="px-2.5 py-1 rounded-md transition-all bg-blue-600 text-white shadow-sm">
-                            2026 <span class="hidden sm:inline font-normal opacity-90">(PIS/COFINS)</span>
-                        </button>
-                        <button type="button" id="regime-btn-2027" class="px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white">
-                            2027 <span class="hidden sm:inline font-normal opacity-90">(CBS/IBS)</span>
-                        </button>
-                    </div>
-
+                <!-- Status & Refresh Button -->
+                <div class="flex items-center gap-2">
                     <div id="db-status" class="hidden text-[10px] md:text-xs bg-slate-800 text-slate-300 px-2 py-1 md:px-3 md:py-1.5 rounded-md border border-slate-700 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                         <span id="db-status-text" class="truncate max-w-[80px] sm:max-w-none">Base Salva</span>
@@ -76,21 +66,16 @@
             </div>
 
             <!-- Desktop Tab Navigation -->
-            <div id="nav-tabs-desktop" class="hidden md:flex border-t border-slate-800 mt-3 justify-between items-center text-sm font-medium">
-                <div class="flex space-x-8">
-                    <button id="desk-tab-single" class="py-3 px-1 border-b-2 border-blue-500 text-blue-400 flex items-center gap-2 font-semibold">
-                        <i data-lucide="search" class="w-4 h-4"></i>
-                        Item Individual
-                    </button>
-                    <button id="desk-tab-batch" class="py-3 px-1 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                        Simulador de Negociação (Lote)
-                        <span id="desk-cart-badge" class="hidden bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-                    </button>
-                </div>
-                <div id="header-regime-info" class="text-[11px] text-slate-400">
-                    Alíquotas ativas: <strong class="text-slate-200">PIS 1,65% + COFINS 7,60% (9,25%)</strong>
-                </div>
+            <div id="nav-tabs-desktop" class="hidden md:flex border-t border-slate-800 mt-3 space-x-8 text-sm font-medium">
+                <button id="desk-tab-single" class="py-3 px-1 border-b-2 border-blue-500 text-blue-400 flex items-center gap-2 font-semibold">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    Item Individual
+                </button>
+                <button id="desk-tab-batch" class="py-3 px-1 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    Simulador de Negociação (Lote)
+                    <span id="desk-cart-badge" class="hidden bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
             </div>
         </div>
     </header>
@@ -141,7 +126,6 @@
                                 <span id="prod-code" class="bg-blue-100 text-blue-800 text-[10px] md:text-xs font-bold px-2 py-0.5 rounded">CÓD: -</span>
                                 <span id="prod-ncm" class="bg-slate-100 text-slate-600 text-[10px] md:text-xs font-medium px-2 py-0.5 rounded">NCM: -</span>
                                 <span id="prod-meta" class="bg-purple-100 text-purple-800 text-[10px] md:text-xs font-bold px-2 py-0.5 rounded">META MARGEM: 0,00%</span>
-                                <span id="prod-regime-badge" class="bg-blue-50 text-blue-700 border border-blue-200 text-[10px] md:text-xs font-bold px-2 py-0.5 rounded">REGIME 2026</span>
                             </div>
                             <h2 id="prod-name" class="text-lg md:text-2xl font-bold text-slate-800 leading-snug">Nome do Produto</h2>
                         </div>
@@ -193,7 +177,6 @@
                         <div>
                             <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex justify-between items-center">
                                 <h3 class="font-bold text-slate-700 text-xs md:text-sm flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-slate-500"></i> Cenário Atual (Tabela)</h3>
-                                <span id="cur-regime-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase">2026</span>
                             </div>
                             <div class="p-4 space-y-3 text-xs md:text-sm">
                                 <div class="flex justify-between items-center pb-2 border-b border-slate-100">
@@ -206,8 +189,8 @@
                                 </div>
                                 <div class="bg-slate-50 p-2.5 rounded-lg space-y-1.5 text-[11px] md:text-xs">
                                     <div class="font-semibold text-slate-600 border-b border-slate-200 pb-1">Deduções Venda</div>
-                                    <div class="flex justify-between text-slate-600"><span>(-) <span id="cur-tax1-label">PIS Líquido</span> (<span id="cur-pis-pct">0%</span>)</span><span id="cur-pis-val">R$ 0,00</span></div>
-                                    <div class="flex justify-between text-slate-600"><span>(-) <span id="cur-tax2-label">COFINS Líquido</span> (<span id="cur-cofins-pct">0%</span>)</span><span id="cur-cofins-val">R$ 0,00</span></div>
+                                    <div class="flex justify-between text-slate-600"><span>(-) PIS Líquido (<span id="cur-pis-pct">0%</span>)</span><span id="cur-pis-val">R$ 0,00</span></div>
+                                    <div class="flex justify-between text-slate-600"><span>(-) COFINS Líquido (<span id="cur-cofins-pct">0%</span>)</span><span id="cur-cofins-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-600"><span>(-) Frete Venda (<span id="cur-frete-pct">0%</span>)</span><span id="cur-frete-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-600"><span>(-) Comissões (<span id="cur-comis-pct">0%</span>)</span><span id="cur-comis-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-600"><span>(-) Desp. Fixa (<span id="cur-desp-pct">0%</span>)</span><span id="cur-desp-val">R$ 0,00</span></div>
@@ -231,7 +214,7 @@
                         <div>
                             <div id="sim-card-header" class="bg-blue-600 text-white px-4 py-2.5 flex justify-between items-center">
                                 <h3 class="font-bold text-xs md:text-sm flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4"></i> Cenário Simulado</h3>
-                                <span id="sim-status-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-700 text-blue-100 uppercase">Simulado • 2026</span>
+                                <span id="sim-status-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-700 text-blue-100 uppercase">Simulado</span>
                             </div>
                             <div class="p-4 space-y-3 text-xs md:text-sm">
                                 <div class="flex justify-between items-center pb-2 border-b border-slate-100">
@@ -244,8 +227,8 @@
                                 </div>
                                 <div class="bg-blue-50/50 p-2.5 rounded-lg space-y-1.5 text-[11px] md:text-xs">
                                     <div class="font-semibold text-blue-900 border-b border-blue-100 pb-1">Deduções Recalculadas</div>
-                                    <div class="flex justify-between text-slate-700"><span>(-) <span id="sim-tax1-label">PIS Líquido</span> (<span id="sim-pis-pct">0%</span>)</span><span id="sim-pis-val">R$ 0,00</span></div>
-                                    <div class="flex justify-between text-slate-700"><span>(-) <span id="sim-tax2-label">COFINS Líquido</span> (<span id="sim-cofins-pct">0%</span>)</span><span id="sim-cofins-val">R$ 0,00</span></div>
+                                    <div class="flex justify-between text-slate-700"><span>(-) PIS Líquido (<span id="sim-pis-pct">0%</span>)</span><span id="sim-pis-val">R$ 0,00</span></div>
+                                    <div class="flex justify-between text-slate-700"><span>(-) COFINS Líquido (<span id="sim-cofins-pct">0%</span>)</span><span id="sim-cofins-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-700"><span>(-) Frete Venda (<span id="sim-frete-pct">0%</span>)</span><span id="sim-frete-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-700"><span>(-) Comissões (<span id="sim-comis-pct">0%</span>)</span><span id="sim-comis-val">R$ 0,00</span></div>
                                     <div class="flex justify-between text-slate-700"><span>(-) Desp. Fixa (<span id="sim-desp-pct">0%</span>)</span><span id="sim-desp-val">R$ 0,00</span></div>
@@ -305,7 +288,6 @@
                     <h3 class="font-bold text-slate-800 text-xs md:text-sm flex items-center gap-2">
                         <i data-lucide="list" class="w-4 h-4 text-blue-600"></i>
                         Itens na Negociação
-                        <span id="batch-regime-pill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">2026</span>
                     </h3>
                     <button id="clear-batch-btn" class="text-xs text-rose-600 hover:text-rose-800 font-medium flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -349,9 +331,6 @@
                         <div class="text-[10px] md:text-xs font-semibold text-slate-400 uppercase tracking-wider">Resultado Consolidado do Pedido</div>
                         <h4 class="text-base md:text-xl font-bold text-white">Análise Geral do Lote</h4>
                     </div>
-                    <span id="summary-regime-badge" class="text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-md bg-blue-600/20 text-blue-300 border border-blue-500/30">
-                        Regime 2026 (PIS/COFINS 9,25%)
-                    </span>
                 </div>
 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4">
@@ -440,32 +419,7 @@
             });
         }
 
-        // Configuração dos Regimes Tributários
-        const REGIMES = {
-            '2026': {
-                key: '2026',
-                label: 'Regime 2026',
-                fullLabel: 'Regime 2026 (PIS/COFINS 9,25%)',
-                tax1Name: 'PIS Líquido',
-                tax2Name: 'COFINS Líquido',
-                rate1: 0.0165,
-                rate2: 0.076,
-                infoHtml: 'Alíquotas ativas: <strong class="text-slate-200">PIS 1,65% + COFINS 7,60% (9,25%)</strong>'
-            },
-            '2027': {
-                key: '2027',
-                label: 'Regime 2027',
-                fullLabel: 'Regime 2027 (CBS 10,5% + IBS 0,1%)',
-                tax1Name: 'CBS Líquida',
-                tax2Name: 'IBS Líquido',
-                rate1: 0.105,
-                rate2: 0.001,
-                infoHtml: 'Alíquotas ativas: <strong class="text-emerald-300">CBS 10,50% + IBS 0,10% (10,60%)</strong>'
-            }
-        };
-
         // Global State
-        let currentRegime = '2026';
         let productsData = [];
         let selectedProduct = null;
         let batchCart = [];
@@ -494,10 +448,6 @@
         const emptyState = document.getElementById('empty-state');
         const dbStatus = document.getElementById('db-status');
         const dbStatusText = document.getElementById('db-status-text');
-
-        const regimeBtn2026 = document.getElementById('regime-btn-2026');
-        const regimeBtn2027 = document.getElementById('regime-btn-2027');
-        const headerRegimeInfo = document.getElementById('header-regime-info');
         
         const viewSingle = document.getElementById('view-single');
         const viewBatch = document.getElementById('view-batch');
@@ -534,88 +484,6 @@
         const globalDiscountInput = document.getElementById('global-discount-input');
         const applyGlobalDiscountBtn = document.getElementById('apply-global-discount-btn');
         const resetDbBtn = document.getElementById('reset-db-btn');
-
-        // Regime Switcher Handler
-        function setRegime(regimeKey) {
-            currentRegime = regimeKey;
-            const cfg = REGIMES[currentRegime];
-
-            if (regimeKey === '2026') {
-                regimeBtn2026.className = "px-2.5 py-1 rounded-md transition-all bg-blue-600 text-white shadow-sm";
-                regimeBtn2027.className = "px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white";
-            } else {
-                regimeBtn2027.className = "px-2.5 py-1 rounded-md transition-all bg-emerald-600 text-white shadow-sm";
-                regimeBtn2026.className = "px-2.5 py-1 rounded-md transition-all text-slate-400 hover:text-white";
-            }
-
-            // Update global labels & badges
-            headerRegimeInfo.innerHTML = cfg.infoHtml;
-            document.getElementById('cur-tax1-label').textContent = cfg.tax1Name;
-            document.getElementById('cur-tax2-label').textContent = cfg.tax2Name;
-            document.getElementById('sim-tax1-label').textContent = cfg.tax1Name;
-            document.getElementById('sim-tax2-label').textContent = cfg.tax2Name;
-
-            const prodBadge = document.getElementById('prod-regime-badge');
-            prodBadge.textContent = cfg.label.toUpperCase();
-            prodBadge.className = regimeKey === '2027'
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] md:text-xs font-bold px-2 py-0.5 rounded"
-                : "bg-blue-50 text-blue-700 border border-blue-200 text-[10px] md:text-xs font-bold px-2 py-0.5 rounded";
-
-            document.getElementById('cur-regime-tag').textContent = cfg.key;
-            document.getElementById('sim-status-tag').textContent = `Simulado • ${cfg.key}`;
-            
-            const batchPill = document.getElementById('batch-regime-pill');
-            batchPill.textContent = cfg.key;
-            batchPill.className = regimeKey === '2027'
-                ? "text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"
-                : "text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800";
-
-            const summaryBadge = document.getElementById('summary-regime-badge');
-            summaryBadge.textContent = cfg.fullLabel;
-            summaryBadge.className = regimeKey === '2027'
-                ? "text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"
-                : "text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-md bg-blue-600/20 text-blue-300 border border-blue-500/30";
-
-            // Recalculate both views
-            if (selectedProduct) {
-                renderActualScenario();
-                recalculateSimulation();
-            }
-            renderBatchCart();
-        }
-
-        regimeBtn2026.addEventListener('click', () => setRegime('2026'));
-        regimeBtn2027.addEventListener('click', () => setRegime('2027'));
-
-        // Helper: Computes effective tax credits and cost for the active regime
-        function getRegimeParamsForProduct(p, regimeKey = currentRegime) {
-            const cfg = REGIMES[regimeKey];
-            if (regimeKey === '2026') {
-                return {
-                    custo: p.custoTotal,
-                    cred1: p.pisCredito,
-                    cred2: p.cofinsCredito,
-                    rate1: cfg.rate1,
-                    rate2: cfg.rate2
-                };
-            }
-            // Para 2027 (CBS 10,5% + IBS 0,1%), reconstruímos o custo base antes dos créditos de 2026 (9,25%)
-            // seguindo exatamente a lógica da planilha original.
-            const totalCred2026 = p.pisCredito + p.cofinsCredito;
-            const custoBaseSemCred = p.custoTotal + totalCred2026;
-            const baseCalculoCred = totalCred2026 / 0.0925;
-            const cred1 = baseCalculoCred * cfg.rate1;
-            const cred2 = baseCalculoCred * cfg.rate2;
-            const custo2027 = custoBaseSemCred - cred1 - cred2;
-
-            return {
-                custo: custo2027,
-                cred1,
-                cred2,
-                rate1: cfg.rate1,
-                rate2: cfg.rate2
-            };
-        }
 
         // App Initialization
         document.addEventListener('DOMContentLoaded', async () => {
@@ -724,7 +592,7 @@
                                 fretePct: parseNum(row[26]),
                                 comisPct: parseNum(row[27]),
                                 despPct: parseNum(row[28]),
-                                margemDesejadaPct: parseNum(row[29]),
+                                margemDesejadaPct: parseNum(row[29]), // Column AD: % (-) MARGEM DESEJADA
 
                                 pVenda: pVenda,
                                 curMargemBruta: parseNum(row[33]),
@@ -833,52 +701,30 @@
             const p = selectedProduct;
             const pv = p.pVenda;
 
-            if (currentRegime === '2026') {
-                document.getElementById('cur-price').textContent = formatBRL(pv);
-                document.getElementById('cur-cost').textContent = formatBRL(p.custoTotal);
-                document.getElementById('cur-pis-pct').textContent = formatPCT(pv > 0 ? p.curPisVal / pv : 0);
-                document.getElementById('cur-pis-val').textContent = formatBRL(p.curPisVal);
-                document.getElementById('cur-cofins-pct').textContent = formatPCT(pv > 0 ? p.curCofinsVal / pv : 0);
-                document.getElementById('cur-cofins-val').textContent = formatBRL(p.curCofinsVal);
-                document.getElementById('cur-frete-pct').textContent = formatPCT(pv > 0 ? p.curFreteVal / pv : 0);
-                document.getElementById('cur-frete-val').textContent = formatBRL(p.curFreteVal);
-                document.getElementById('cur-comis-pct').textContent = formatPCT(pv > 0 ? p.curComisVal / pv : 0);
-                document.getElementById('cur-comis-val').textContent = formatBRL(p.curComisVal);
-                document.getElementById('cur-desp-pct').textContent = formatPCT(pv > 0 ? p.curDespVal / pv : 0);
-                document.getElementById('cur-desp-val').textContent = formatBRL(p.curDespVal);
+            document.getElementById('cur-price').textContent = formatBRL(pv);
+            document.getElementById('cur-cost').textContent = formatBRL(p.custoTotal);
+            document.getElementById('cur-pis-pct').textContent = formatPCT(pv > 0 ? p.curPisVal / pv : 0);
+            document.getElementById('cur-pis-val').textContent = formatBRL(p.curPisVal);
+            document.getElementById('cur-cofins-pct').textContent = formatPCT(pv > 0 ? p.curCofinsVal / pv : 0);
+            document.getElementById('cur-cofins-val').textContent = formatBRL(p.curCofinsVal);
+            document.getElementById('cur-frete-pct').textContent = formatPCT(pv > 0 ? p.curFreteVal / pv : 0);
+            document.getElementById('cur-frete-val').textContent = formatBRL(p.curFreteVal);
+            document.getElementById('cur-comis-pct').textContent = formatPCT(pv > 0 ? p.curComisVal / pv : 0);
+            document.getElementById('cur-comis-val').textContent = formatBRL(p.curComisVal);
+            document.getElementById('cur-desp-pct').textContent = formatPCT(pv > 0 ? p.curDespVal / pv : 0);
+            document.getElementById('cur-desp-val').textContent = formatBRL(p.curDespVal);
 
-                document.getElementById('cur-mb-val').textContent = formatBRL(p.curMargemBruta);
-                document.getElementById('cur-mb-pct').textContent = formatPCT(pv > 0 ? p.curMargemBruta / pv : 0);
-                document.getElementById('cur-ml-val').textContent = formatBRL(p.curMargemLiquida);
-                document.getElementById('cur-ml-pct').textContent = formatPCT(pv > 0 ? p.curMargemLiquida / pv : 0);
-            } else {
-                const cur = calculateProductSimulation(p, pv, p.fretePct, p.comisPct, p.despPct, '2027');
-                document.getElementById('cur-price').textContent = formatBRL(pv);
-                document.getElementById('cur-cost').textContent = formatBRL(cur.custo);
-                document.getElementById('cur-pis-pct').textContent = formatPCT(pv > 0 ? cur.simPisVal / pv : 0);
-                document.getElementById('cur-pis-val').textContent = formatBRL(cur.simPisVal);
-                document.getElementById('cur-cofins-pct').textContent = formatPCT(pv > 0 ? cur.simCofinsVal / pv : 0);
-                document.getElementById('cur-cofins-val').textContent = formatBRL(cur.simCofinsVal);
-                document.getElementById('cur-frete-pct').textContent = formatPCT(p.fretePct);
-                document.getElementById('cur-frete-val').textContent = formatBRL(cur.simFreteVal);
-                document.getElementById('cur-comis-pct').textContent = formatPCT(p.comisPct);
-                document.getElementById('cur-comis-val').textContent = formatBRL(cur.simComisVal);
-                document.getElementById('cur-desp-pct').textContent = formatPCT(p.despPct);
-                document.getElementById('cur-desp-val').textContent = formatBRL(cur.simDespVal);
-
-                document.getElementById('cur-mb-val').textContent = formatBRL(cur.mbVal);
-                document.getElementById('cur-mb-pct').textContent = formatPCT(cur.mbPct);
-                document.getElementById('cur-ml-val').textContent = formatBRL(cur.mlVal);
-                document.getElementById('cur-ml-pct').textContent = formatPCT(cur.mlPct);
-            }
+            document.getElementById('cur-mb-val').textContent = formatBRL(p.curMargemBruta);
+            document.getElementById('cur-mb-pct').textContent = formatPCT(pv > 0 ? p.curMargemBruta / pv : 0);
+            document.getElementById('cur-ml-val').textContent = formatBRL(p.curMargemLiquida);
+            document.getElementById('cur-ml-pct').textContent = formatPCT(pv > 0 ? p.curMargemLiquida / pv : 0);
         }
 
-        // Generic Simulation Math Engine (Dynamic by Regime 2026 / 2027)
-        function calculateProductSimulation(p, simPv, simFretePct, simComisPct, simDespPct, regimeKey = currentRegime) {
-            const rp = getRegimeParamsForProduct(p, regimeKey);
-            const custo = rp.custo;
-            const simPisVal = Math.max(0, (simPv * rp.rate1) - rp.cred1);
-            const simCofinsVal = Math.max(0, (simPv * rp.rate2) - rp.cred2);
+        // Generic Simulation Math Engine
+        function calculateProductSimulation(p, simPv, simFretePct, simComisPct, simDespPct) {
+            const custo = p.custoTotal;
+            const simPisVal = Math.max(0, (simPv * 0.0165) - p.pisCredito);
+            const simCofinsVal = Math.max(0, (simPv * 0.076) - p.cofinsCredito);
             const simFreteVal = simPv * simFretePct;
             const simComisVal = simPv * simComisPct;
             const simDespVal = simPv * simDespPct;
@@ -1051,7 +897,7 @@
                 const sim = calculateProductSimulation(p, item.simPrice, item.simFretePct, item.simComisPct, item.simDespPct);
                 
                 const lineRev = item.simPrice * item.qty;
-                const lineCost = sim.custo * item.qty;
+                const lineCost = p.custoTotal * item.qty;
                 const lineMB = sim.mbVal * item.qty;
                 const lineML = sim.mlVal * item.qty;
 
